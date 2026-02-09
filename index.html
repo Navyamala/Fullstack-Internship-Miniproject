@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Navyamala Portfolio</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="logo">Navyamala</div>
+
+  <ul class="nav-links">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+
+  <button id="theme-toggle">🌙</button>
+</nav>
+
+<!-- HOME -->
+<section id="home" class="hero">
+  <h1>Hi, I'm Navyamala 👩‍💻</h1>
+  <p>Full Stack Developer Trainee | Python & Web Enthusiast</p>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <h2>About Me</h2>
+  <p>
+    I am a passionate Computer Science graduate interested in Full Stack Development, Python, JavaScript, 
+    SQL, and modern web technologies. I love building responsive websites and learning new technologies.
+  </p>
+
+  <h3>Skills</h3>
+  <ul class="skills">
+    <li>HTML, CSS, JavaScript</li>
+    <li>Python & SQL</li>
+    <li>React & Frontend Development</li>
+    <li>Git & GitHub</li>
+    <li>Problem Solving & Data Structures</li>
+  </ul>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <h2>Projects</h2>
+  <div id="project-list" class="projects-grid"></div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <h2>Contact Me</h2>
+
+  <form id="contactForm">
+    <input type="text" id="name" placeholder="Your Name">
+    <input type="email" id="email" placeholder="Your Email">
+    <textarea id="message" placeholder="Your Message"></textarea>
+    <button type="submit">Send Message</button>
+  </form>
+
+  <p id="formMsg"></p>
+</section>
+
+<script src="script.js"></script>
+</body>
+</html>

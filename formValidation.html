@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Contact Form with Phone Validation</title>
+
+<style>
+  body {
+    text-align: center;
+    font-family: Arial, sans-serif;
+    background: #0f172a;
+    color: white;
+    padding-top: 40px;
+  }
+
+  h2 {
+    color: #38bdf8;
+  }
+
+  form {
+    background: #111827;
+    padding: 20px;
+    width: 350px;
+    margin: auto;
+    border-radius: 10px;
+    box-shadow: 0 0 10px #38bdf8;
+  }
+
+  input, textarea {
+    width: 90%;
+    padding: 10px;
+    margin: 8px 0;
+    border-radius: 6px;
+    border: none;
+    outline: none;
+  }
+
+  textarea {
+    resize: none;
+  }
+
+  button {
+    padding: 10px 20px;
+    background: #38bdf8;
+    border: none;
+    border-radius: 20px;
+    font-weight: bold;
+    cursor: pointer;
+  }
+
+  button:hover {
+    background: white;
+  }
+
+  #formMessage {
+    margin-top: 10px;
+    font-weight: bold;
+  }
+</style>
+
+</head>
+<body>
+
+<h2>Contact Me</h2>
+
+<form id="contactForm">
+  <input type="text" id="name" placeholder="Your Name">
+
+  <input type="email" id="email" placeholder="Your Email">
+
+  <input type="text" id="phone" placeholder="Your Phone Number">
+
+  <textarea id="message" rows="4" placeholder="Your Message"></textarea>
+
+  <button type="submit">Send Message</button>
+</form>
+
+<p id="formMessage"></p>
+
+<script>
+document.getElementById("contactForm").addEventListener("submit", function(e) {
+  e.preventDefault();
+
+  let name = document.getElementById("name").value.trim();
+  let email = document.getElementById("email").value.trim();
+  let phone = document.getElementById("phone").value.trim();
+  let message = document.getElementById("message").value.trim();
+  let msg = document.getElementById("formMessage");
+
+  // Phone number validation (10 digits)
+  let phonePattern = /^[0-9]{10}$/;
+
+  if (name === "" || email === "" || phone === "" || message === "") {
+    msg.innerHTML = "❌ All fields are required!";
+    msg.style.color = "red";
+  }
+  else if (!email.includes("@")) {
+    msg.innerHTML = "❌ Enter a valid email address!";
+    msg.style.color = "red";
+  }
+  else if (!phonePattern.test(phone)) {
+    msg.innerHTML = "❌ Enter a valid 10-digit phone number!";
+    msg.style.color = "red";
+  }
+  else {
+    msg.innerHTML = "✅ Message sent successfully!";
+    msg.style.color = "lightgreen";
+  }
+});
+</script>
+
+</body>
+</html>

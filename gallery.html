@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Image Gallery</title>
+
+  <style>
+    body {
+      text-align: center;
+      font-family: Arial, sans-serif;
+      background: #0f172a;
+      color: white;
+      padding-top: 40px;
+    }
+
+    h1 {
+      margin-bottom: 20px;
+      color: #38bdf8;
+    }
+
+    .gallery-container {
+      max-width: 700px;
+      margin: auto;
+    }
+
+    /* Large Image */
+    .large-img {
+      width: 500px;
+      border-radius: 15px;
+      border: 3px solid #38bdf8;
+      padding: 8px;
+      background: white;
+      transition: transform 0.3s ease;
+    }
+
+    .large-img:hover {
+      transform: scale(1.03);
+    }
+
+    /* Thumbnails */
+    .thumbs {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 20px;
+      flex-wrap: wrap;
+    }
+
+    .thumb {
+      width: 100px;
+      border-radius: 10px;
+      border: 2px solid #555;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    /* Hover Effect */
+    .thumb:hover {
+      transform: scale(1.2);
+      border: 2px solid #38bdf8;
+      box-shadow: 0 0 15px #38bdf8;
+    }
+
+    /* Responsive */
+    @media(max-width:600px){
+      .large-img{
+        width: 100%;
+      }
+      .thumb{
+        width: 80px;
+      }
+    }
+  </style>
+
+</head>
+<body>
+
+<h1>My Image Gallery</h1>
+
+<div class="gallery-container">
+
+  <!-- Large Image -->
+  <img id="largeImage" class="large-img" 
+       src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee">
+
+  <!-- Thumbnails -->
+  <div class="thumbs">
+    <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee" class="thumb">
+    <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085" class="thumb">
+    <img src="https://images.unsplash.com/photo-1518770660439-4636190af475" class="thumb">
+    <img src="https://images.unsplash.com/photo-1527430253228-e93688616381" class="thumb">
+  </div>
+
+</div>
+
+<script>
+  // Thumbnail click → show in large image
+  let largeImage = document.getElementById("largeImage");
+  let thumbnails = document.querySelectorAll(".thumb");
+
+  thumbnails.forEach(img => {
+    img.addEventListener("click", () => {
+      largeImage.src = img.src;
+    });
+  });
+</script>
+
+</body>
+</html>
